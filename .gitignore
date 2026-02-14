@@ -1,0 +1,11 @@
+# Environment and secrets
+.env
+.env.*
+.env.yaml
+.env.yml
+*.env.yaml
+*.env.yml
+
+# Keep sample env files if needed
+!.env.example
+!.env.*.example

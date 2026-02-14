@@ -1,0 +1,146 @@
+[
+  {
+    "name": "id",
+    "description": "标签主键ID，唯一标识一条标签记录。",
+    "mysql_type": "bigint(20)",
+    "nullable": false,
+    "key": "PRI",
+    "default": null
+  },
+  {
+    "name": "name",
+    "description": "标签名称，用于展示或检索标签。",
+    "mysql_type": "varchar(255)",
+    "nullable": true,
+    "key": "MUL",
+    "default": null
+  },
+  {
+    "name": "short_name",
+    "description": "标签简称，通常用于缩写展示或列表场景。",
+    "mysql_type": "varchar(255)",
+    "nullable": true,
+    "key": "",
+    "default": null
+  },
+  {
+    "name": "symbol",
+    "description": "标签对应的交易符号/代码（如币种代码）。",
+    "mysql_type": "varchar(255)",
+    "nullable": true,
+    "key": "MUL",
+    "default": null
+  },
+  {
+    "name": "type",
+    "description": "标签类型编码，用于区分不同分类体系。",
+    "mysql_type": "int(11)",
+    "nullable": true,
+    "key": "MUL",
+    "default": null
+  },
+  {
+    "name": "create_time",
+    "description": "记录创建时间。",
+    "mysql_type": "datetime",
+    "nullable": true,
+    "key": "",
+    "default": "CURRENT_TIMESTAMP"
+  },
+  {
+    "name": "update_time",
+    "description": "记录最后更新时间。",
+    "mysql_type": "datetime",
+    "nullable": true,
+    "key": "",
+    "default": "CURRENT_TIMESTAMP"
+  },
+  {
+    "name": "sort",
+    "description": "排序权重，数值越小通常越靠前。",
+    "mysql_type": "int(11)",
+    "nullable": true,
+    "key": "",
+    "default": null
+  },
+  {
+    "name": "img",
+    "description": "标签图片URL或图片资源路径。",
+    "mysql_type": "varchar(400)",
+    "nullable": true,
+    "key": "",
+    "default": null
+  },
+  {
+    "name": "market_cap",
+    "description": "标签关联标的的市值信息（通常为整数）。",
+    "mysql_type": "bigint(20)",
+    "nullable": true,
+    "key": "MUL",
+    "default": "0"
+  },
+  {
+    "name": "ext",
+    "description": "扩展信息，通常存储JSON或其他附加内容。",
+    "mysql_type": "text",
+    "nullable": true,
+    "key": "",
+    "default": null
+  },
+  {
+    "name": "third_symbol_coinbase",
+    "description": "第三方平台Coinbase上的对应交易符号。",
+    "mysql_type": "varchar(100)",
+    "nullable": true,
+    "key": "",
+    "default": null
+  },
+  {
+    "name": "third_symbol_binance",
+    "description": "第三方平台Binance上的对应交易符号。",
+    "mysql_type": "varchar(100)",
+    "nullable": true,
+    "key": "",
+    "default": null
+  },
+  {
+    "name": "third_symbol_okx",
+    "description": "第三方平台OKX上的对应交易符号。",
+    "mysql_type": "varchar(100)",
+    "nullable": true,
+    "key": "",
+    "default": null
+  },
+  {
+    "name": "exchange",
+    "description": "交易所标识或名称。",
+    "mysql_type": "varchar(50)",
+    "nullable": true,
+    "key": "",
+    "default": null
+  },
+  {
+    "name": "etf_flag",
+    "description": "ETF标识位，用于标记是否为ETF相关标签。",
+    "mysql_type": "tinyint(4) unsigned",
+    "nullable": true,
+    "key": "",
+    "default": null
+  },
+  {
+    "name": "third_symbol",
+    "description": "通用第三方交易符号字段，用于兼容未拆分平台场景。",
+    "mysql_type": "varchar(100)",
+    "nullable": true,
+    "key": "",
+    "default": null
+  },
+  {
+    "name": "status",
+    "description": "标签状态码（如启用/停用等）。",
+    "mysql_type": "int(11)",
+    "nullable": true,
+    "key": "",
+    "default": "0"
+  }
+]

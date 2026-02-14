@@ -1,0 +1,170 @@
+[
+  {
+    "name": "id",
+    "mysql_type": "bigint(20) unsigned",
+    "nullable": false,
+    "key": "PRI",
+    "default": null,
+    "description": "主键ID，自增唯一标识，用于唯一标识每一笔支付订单记录"
+  },
+  {
+    "name": "pay_order_id",
+    "mysql_type": "decimal(32,0)",
+    "nullable": true,
+    "key": "UNI",
+    "default": null,
+    "description": "支付订单号，系统生成的唯一订单编号（22位长整数），用于对外标识一笔支付交易"
+  },
+  {
+    "name": "user_id",
+    "mysql_type": "bigint(20) unsigned",
+    "nullable": false,
+    "key": "MUL",
+    "default": null,
+    "description": "用户ID，关联用户表，标识该笔订单所属的付款用户"
+  },
+  {
+    "name": "pay_status",
+    "mysql_type": "tinyint(4) unsigned",
+    "nullable": false,
+    "key": "",
+    "default": null,
+    "description": "支付状态。0=待支付/未支付, 11=支付成功, 12=支付失败/已取消, 20=已退款"
+  },
+  {
+    "name": "assign_status",
+    "mysql_type": "tinyint(4)",
+    "nullable": true,
+    "key": "",
+    "default": null,
+    "description": "权益分配状态。0=未分配, 1=已分配（支付成功后将对应的商品权益发放给用户）"
+  },
+  {
+    "name": "source_type",
+    "mysql_type": "tinyint(4)",
+    "nullable": true,
+    "key": "",
+    "default": "0",
+    "description": "订单来源类型。0=默认来源，用于区分订单的创建渠道或入口"
+  },
+  {
+    "name": "third_trade_no",
+    "mysql_type": "varchar(255)",
+    "nullable": true,
+    "key": "MUL",
+    "default": null,
+    "description": "第三方交易流水号，来自支付渠道（如支付宝、微信等）返回的交易凭证号，支付成功时才有值"
+  },
+  {
+    "name": "pay_channel",
+    "mysql_type": "tinyint(4) unsigned",
+    "nullable": false,
+    "key": "",
+    "default": null,
+    "description": "支付渠道。3=当前唯一渠道（可能为Apple IAP或其他第三方支付），用于标识通过哪个支付通道完成交易"
+  },
+  {
+    "name": "pay_order_type",
+    "mysql_type": "tinyint(4) unsigned",
+    "nullable": false,
+    "key": "",
+    "default": null,
+    "description": "支付订单类型。2=新订阅（首次购买）, 3=续订（订阅到期后自动/手动续费）"
+  },
+  {
+    "name": "amount",
+    "mysql_type": "decimal(10,2)",
+    "nullable": false,
+    "key": "",
+    "default": null,
+    "description": "订单金额，单位为对应货币的基本单位（如美元、人民币等），保留两位小数"
+  },
+  {
+    "name": "item_id",
+    "mysql_type": "bigint(20) unsigned",
+    "nullable": false,
+    "key": "",
+    "default": null,
+    "description": "商品ID，关联商品表，标识用户购买的具体商品/套餐（如 10000=月度套餐）"
+  },
+  {
+    "name": "item_name",
+    "mysql_type": "varchar(255)",
+    "nullable": true,
+    "key": "",
+    "default": null,
+    "description": "商品名称，如 'Monthly Plan'（月度套餐）、'Monthly'（月度）、'Annual'（年度套餐）"
+  },
+  {
+    "name": "event_start_time",
+    "mysql_type": "datetime",
+    "nullable": true,
+    "key": "MUL",
+    "default": null,
+    "description": "事件开始时间，通常记录订阅周期的起始时间，未支付成功的订单此字段为空"
+  },
+  {
+    "name": "pay_success_time",
+    "mysql_type": "datetime",
+    "nullable": true,
+    "key": "",
+    "default": null,
+    "description": "支付成功时间，记录第三方支付渠道确认支付成功的时间戳，未成功则为空"
+  },
+  {
+    "name": "subscription_id",
+    "mysql_type": "bigint(20) unsigned",
+    "nullable": true,
+    "key": "MUL",
+    "default": null,
+    "description": "订阅ID，关联订阅表，标识该订单属于哪个订阅关系（同一用户多次续订共享同一个订阅ID）"
+  },
+  {
+    "name": "subscription_execute_time",
+    "mysql_type": "datetime",
+    "nullable": true,
+    "key": "",
+    "default": null,
+    "description": "订阅执行时间，即本次订阅周期的到期/下次扣款时间，通常为创建时间加一个订阅周期"
+  },
+  {
+    "name": "create_time",
+    "mysql_type": "datetime",
+    "nullable": false,
+    "key": "MUL",
+    "default": "CURRENT_TIMESTAMP",
+    "description": "订单创建时间，记录该笔支付订单在系统中创建的时间"
+  },
+  {
+    "name": "update_time",
+    "mysql_type": "datetime",
+    "nullable": false,
+    "key": "MUL",
+    "default": "CURRENT_TIMESTAMP",
+    "description": "订单更新时间，记录该笔订单最后一次状态变更的时间（如从待支付变为支付成功）"
+  },
+  {
+    "name": "price",
+    "mysql_type": "bigint(20)",
+    "nullable": true,
+    "key": "",
+    "default": null,
+    "description": "价格（最小货币单位），以分/cents为单位的整数价格，用于精确计算避免浮点误差，较新的订单才有此字段"
+  },
+  {
+    "name": "currency",
+    "mysql_type": "varchar(55)",
+    "nullable": true,
+    "key": "",
+    "default": null,
+    "description": "货币类型（ISO 4217），如 USD=美元, CNY=人民币, CAD=加元, GBP=英镑, NZD=新西兰元等，早期订单此字段为空"
+  },
+  {
+    "name": "environment",
+    "mysql_type": "varchar(55)",
+    "nullable": true,
+    "key": "",
+    "default": null,
+    "description": "支付环境。Sandbox=沙箱测试环境, Production=生产正式环境，早期订单此字段为空"
+  }
+]

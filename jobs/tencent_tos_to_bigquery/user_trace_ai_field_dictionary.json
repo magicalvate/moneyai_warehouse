@@ -1,0 +1,557 @@
+[
+  {
+    "name": "tid",
+    "description": "终端会话追踪ID（一次端侧会话或日志批次的唯一标识）",
+    "is_core_for_sql": false
+  },
+  {
+    "name": "mid",
+    "description": "埋点事件ID（事件编码，常见形式如 77、77.14）",
+    "is_core_for_sql": true
+  },
+  {
+    "name": "event_type",
+    "description": "事件类型（如 app_heartbeat、stay、page_leave、enter_background）",
+    "is_core_for_sql": true
+  },
+  {
+    "name": "url",
+    "description": "当前页面路径/路由",
+    "is_core_for_sql": true
+  },
+  {
+    "name": "fr",
+    "description": "来源页面（from route），用于页面跳转链路分析",
+    "is_core_for_sql": false
+  },
+  {
+    "name": "time_stamp",
+    "description": "客户端事件时间戳（毫秒，字符串）",
+    "is_core_for_sql": true
+  },
+  {
+    "name": "cid",
+    "description": "客户端设备/安装侧匿名ID",
+    "is_core_for_sql": false
+  },
+  {
+    "name": "uid",
+    "description": "业务用户ID（登录用户标识）",
+    "is_core_for_sql": true
+  },
+  {
+    "name": "os",
+    "description": "操作系统及版本（如 iOS_18.6.2）",
+    "is_core_for_sql": true
+  },
+  {
+    "name": "screen_width",
+    "description": "屏幕宽度",
+    "is_core_for_sql": false
+  },
+  {
+    "name": "screen_height",
+    "description": "屏幕高度",
+    "is_core_for_sql": false
+  },
+  {
+    "name": "app_version",
+    "description": "App 版本号",
+    "is_core_for_sql": true
+  },
+  {
+    "name": "device_id",
+    "description": "设备ID（端侧标识，可能与 cid 一致）",
+    "is_core_for_sql": false
+  },
+  {
+    "name": "model",
+    "description": "设备型号",
+    "is_core_for_sql": false
+  },
+  {
+    "name": "network_type",
+    "description": "网络类型（WiFi/4G/5G/Unknown）",
+    "is_core_for_sql": false
+  },
+  {
+    "name": "lang",
+    "description": "系统语言",
+    "is_core_for_sql": false
+  },
+  {
+    "name": "channel",
+    "description": "投放/分发渠道",
+    "is_core_for_sql": true
+  },
+  {
+    "name": "country_code",
+    "description": "国家编码",
+    "is_core_for_sql": true
+  },
+  {
+    "name": "gender",
+    "description": "性别（若已采集）",
+    "is_core_for_sql": false
+  },
+  {
+    "name": "utm_source",
+    "description": "UTM 来源参数",
+    "is_core_for_sql": false
+  },
+  {
+    "name": "experiment_id",
+    "description": "实验ID（AB实验）",
+    "is_core_for_sql": false
+  },
+  {
+    "name": "varient_id",
+    "description": "实验分桶ID（variant，字段名存在拼写）",
+    "is_core_for_sql": false
+  },
+  {
+    "name": "ip",
+    "description": "客户端IP",
+    "is_core_for_sql": false
+  },
+  {
+    "name": "server_time",
+    "description": "服务端接收时间",
+    "is_core_for_sql": true
+  },
+  {
+    "name": "catid",
+    "description": "埋点扩展字段（建议结合埋点文档确认业务语义）",
+    "is_core_for_sql": false
+  },
+  {
+    "name": "query",
+    "description": "搜索词/查询词",
+    "is_core_for_sql": false
+  },
+  {
+    "name": "sort",
+    "description": "排序参数",
+    "is_core_for_sql": false
+  },
+  {
+    "name": "b",
+    "description": "埋点扩展字段（建议结合埋点文档确认业务语义）",
+    "is_core_for_sql": false
+  },
+  {
+    "name": "pid",
+    "description": "页面ID或产品ID（需结合业务定义）",
+    "is_core_for_sql": false
+  },
+  {
+    "name": "uid_args",
+    "description": "埋点扩展字段（建议结合埋点文档确认业务语义）",
+    "is_core_for_sql": false
+  },
+  {
+    "name": "noteid",
+    "description": "内容笔记ID",
+    "is_core_for_sql": false
+  },
+  {
+    "name": "pno",
+    "description": "分页页码",
+    "is_core_for_sql": false
+  },
+  {
+    "name": "pnu",
+    "description": "分页大小或分页参数",
+    "is_core_for_sql": false
+  },
+  {
+    "name": "ono",
+    "description": "订单号或对象号（需业务确认）",
+    "is_core_for_sql": false
+  },
+  {
+    "name": "theme",
+    "description": "主题/皮肤参数",
+    "is_core_for_sql": false
+  },
+  {
+    "name": "jump",
+    "description": "跳转参数",
+    "is_core_for_sql": false
+  },
+  {
+    "name": "state",
+    "description": "页面/事件状态参数",
+    "is_core_for_sql": false
+  },
+  {
+    "name": "info",
+    "description": "附加信息（常为 JSON 字符串）",
+    "is_core_for_sql": false
+  },
+  {
+    "name": "dur",
+    "description": "停留时长（duration）",
+    "is_core_for_sql": false
+  },
+  {
+    "name": "init_time",
+    "description": "初始化耗时",
+    "is_core_for_sql": false
+  },
+  {
+    "name": "start_time",
+    "description": "开始时间",
+    "is_core_for_sql": false
+  },
+  {
+    "name": "end_time",
+    "description": "结束时间",
+    "is_core_for_sql": false
+  },
+  {
+    "name": "native_start_time",
+    "description": "Native 阶段开始时间",
+    "is_core_for_sql": false
+  },
+  {
+    "name": "native_end_time",
+    "description": "Native 阶段结束时间",
+    "is_core_for_sql": false
+  },
+  {
+    "name": "network_start_time",
+    "description": "网络请求开始时间",
+    "is_core_for_sql": false
+  },
+  {
+    "name": "network_end_time",
+    "description": "网络请求结束时间",
+    "is_core_for_sql": false
+  },
+  {
+    "name": "webview_start_time",
+    "description": "WebView 阶段开始时间",
+    "is_core_for_sql": false
+  },
+  {
+    "name": "webview_end_time",
+    "description": "WebView 阶段结束时间",
+    "is_core_for_sql": false
+  },
+  {
+    "name": "page_render_start_time",
+    "description": "页面渲染开始时间",
+    "is_core_for_sql": false
+  },
+  {
+    "name": "page_render_end_time",
+    "description": "页面渲染结束时间",
+    "is_core_for_sql": false
+  },
+  {
+    "name": "pushid",
+    "description": "推送消息ID",
+    "is_core_for_sql": false
+  },
+  {
+    "name": "source",
+    "description": "来源来源（source）",
+    "is_core_for_sql": false
+  },
+  {
+    "name": "price",
+    "description": "金额/价格字段（字符串，单位需业务确认）",
+    "is_core_for_sql": false
+  },
+  {
+    "name": "position",
+    "description": "曝光或点击位置",
+    "is_core_for_sql": false
+  },
+  {
+    "name": "input",
+    "description": "输入内容/输入参数",
+    "is_core_for_sql": false
+  },
+  {
+    "name": "from_mid",
+    "description": "来源事件ID",
+    "is_core_for_sql": false
+  },
+  {
+    "name": "from_url",
+    "description": "来源页面URL",
+    "is_core_for_sql": false
+  },
+  {
+    "name": "adjust_adid",
+    "description": "Adjust 广告ID",
+    "is_core_for_sql": false
+  },
+  {
+    "name": "pvid",
+    "description": "页面访问ID（Page View ID）",
+    "is_core_for_sql": false
+  },
+  {
+    "name": "sku",
+    "description": "商品SKU",
+    "is_core_for_sql": false
+  },
+  {
+    "name": "versionpairs",
+    "description": "版本对照信息",
+    "is_core_for_sql": false
+  },
+  {
+    "name": "region_enum",
+    "description": "区域枚举值",
+    "is_core_for_sql": false
+  },
+  {
+    "name": "longitude",
+    "description": "经度",
+    "is_core_for_sql": false
+  },
+  {
+    "name": "latitude",
+    "description": "纬度",
+    "is_core_for_sql": false
+  },
+  {
+    "name": "ad_id",
+    "description": "广告ID（全零通常表示无广告标识）",
+    "is_core_for_sql": false
+  },
+  {
+    "name": "index",
+    "description": "序号/索引位",
+    "is_core_for_sql": false
+  },
+  {
+    "name": "ip_country",
+    "description": "IP解析国家",
+    "is_core_for_sql": false
+  },
+  {
+    "name": "ip_state",
+    "description": "IP解析州/省",
+    "is_core_for_sql": false
+  },
+  {
+    "name": "ip_city",
+    "description": "IP解析城市",
+    "is_core_for_sql": false
+  },
+  {
+    "name": "fpvid",
+    "description": "首屏页面访问ID（或首屏PV ID）",
+    "is_core_for_sql": false
+  },
+  {
+    "name": "fam",
+    "description": "前向活动参数（需业务确认）",
+    "is_core_for_sql": false
+  },
+  {
+    "name": "am",
+    "description": "活动参数（需业务确认）",
+    "is_core_for_sql": false
+  },
+  {
+    "name": "backurl",
+    "description": "返回页URL",
+    "is_core_for_sql": false
+  },
+  {
+    "name": "backfr",
+    "description": "返回来源页",
+    "is_core_for_sql": false
+  },
+  {
+    "name": "clickid",
+    "description": "点击ID",
+    "is_core_for_sql": false
+  },
+  {
+    "name": "visittype",
+    "description": "访问类型（新访/回访）",
+    "is_core_for_sql": false
+  },
+  {
+    "name": "canppd",
+    "description": "能力开关参数（需业务确认）",
+    "is_core_for_sql": false
+  },
+  {
+    "name": "ca",
+    "description": "活动/渠道参数（需业务确认）",
+    "is_core_for_sql": false
+  },
+  {
+    "name": "logid",
+    "description": "日志ID",
+    "is_core_for_sql": false
+  },
+  {
+    "name": "acttype",
+    "description": "行为类型",
+    "is_core_for_sql": false
+  },
+  {
+    "name": "gid",
+    "description": "全局ID/分组ID（需业务确认）",
+    "is_core_for_sql": false
+  },
+  {
+    "name": "ga",
+    "description": "分组参数（需业务确认）",
+    "is_core_for_sql": false
+  },
+  {
+    "name": "af_userid",
+    "description": "AppsFlyer 用户ID",
+    "is_core_for_sql": false
+  },
+  {
+    "name": "privacy_prot",
+    "description": "隐私保护标识",
+    "is_core_for_sql": false
+  },
+  {
+    "name": "site_id",
+    "description": "站点ID",
+    "is_core_for_sql": false
+  },
+  {
+    "name": "log_type",
+    "description": "日志类型",
+    "is_core_for_sql": false
+  },
+  {
+    "name": "os_v",
+    "description": "操作系统版本",
+    "is_core_for_sql": false
+  },
+  {
+    "name": "shop_id",
+    "description": "店铺ID",
+    "is_core_for_sql": false
+  },
+  {
+    "name": "ua",
+    "description": "User-Agent 或用户属性字段",
+    "is_core_for_sql": false
+  },
+  {
+    "name": "sdk_v",
+    "description": "SDK版本",
+    "is_core_for_sql": false
+  },
+  {
+    "name": "value",
+    "description": "埋点值（如收入值）",
+    "is_core_for_sql": false
+  },
+  {
+    "name": "currency",
+    "description": "币种",
+    "is_core_for_sql": false
+  },
+  {
+    "name": "items",
+    "description": "商品明细（通常为JSON字符串）",
+    "is_core_for_sql": false
+  },
+  {
+    "name": "cart_token",
+    "description": "购物车token",
+    "is_core_for_sql": false
+  },
+  {
+    "name": "relationpid",
+    "description": "关联页面ID/关联商品ID",
+    "is_core_for_sql": false
+  },
+  {
+    "name": "sceneid",
+    "description": "场景ID",
+    "is_core_for_sql": false
+  },
+  {
+    "name": "oneid",
+    "description": "统一用户ID（跨端ID）",
+    "is_core_for_sql": false
+  },
+  {
+    "name": "exps",
+    "description": "实验配置列表",
+    "is_core_for_sql": false
+  },
+  {
+    "name": "server_time_day_ch",
+    "description": "服务端日期（中国时区 yyyy-mm-dd）",
+    "is_core_for_sql": true
+  },
+  {
+    "name": "android_id",
+    "description": "Android ID",
+    "is_core_for_sql": false
+  },
+  {
+    "name": "imei",
+    "description": "IMEI 明文字段",
+    "is_core_for_sql": false
+  },
+  {
+    "name": "oaid",
+    "description": "OAID 明文字段",
+    "is_core_for_sql": false
+  },
+  {
+    "name": "imei_md5",
+    "description": "IMEI 的 MD5",
+    "is_core_for_sql": false
+  },
+  {
+    "name": "oaid_md5",
+    "description": "OAID 的 MD5",
+    "is_core_for_sql": false
+  },
+  {
+    "name": "androidid_md5",
+    "description": "Android ID 的 MD5",
+    "is_core_for_sql": false
+  },
+  {
+    "name": "idfa_md5",
+    "description": "IDFA 的 MD5",
+    "is_core_for_sql": false
+  },
+  {
+    "name": "wx_sdk_v",
+    "description": "微信 SDK 版本",
+    "is_core_for_sql": false
+  },
+  {
+    "name": "wx_version",
+    "description": "微信版本",
+    "is_core_for_sql": false
+  },
+  {
+    "name": "wx_platform",
+    "description": "微信平台",
+    "is_core_for_sql": false
+  },
+  {
+    "name": "is_new_customer",
+    "description": "是否新用户（yes/no）",
+    "is_core_for_sql": true
+  },
+  {
+    "name": "app_state",
+    "description": "App 状态（前台/后台/启动态等编码）",
+    "is_core_for_sql": false
+  }
+]

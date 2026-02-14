@@ -1,0 +1,58 @@
+[
+  {
+    "name": "id",
+    "description": "用户标签关系主键ID，唯一标识一条关联记录。",
+    "mysql_type": "bigint(20)",
+    "nullable": false,
+    "key": "PRI",
+    "default": null
+  },
+  {
+    "name": "user_id",
+    "description": "用户ID，指向被打标签的用户。",
+    "mysql_type": "bigint(20)",
+    "nullable": true,
+    "key": "MUL",
+    "default": null
+  },
+  {
+    "name": "tag_id",
+    "description": "标签ID，指向标签主表中的标签记录。",
+    "mysql_type": "bigint(20)",
+    "nullable": true,
+    "key": "MUL",
+    "default": null
+  },
+  {
+    "name": "tag_name",
+    "description": "标签名称快照，便于在关联表直接查询展示。",
+    "mysql_type": "varchar(255)",
+    "nullable": true,
+    "key": "",
+    "default": null
+  },
+  {
+    "name": "sort",
+    "description": "排序权重，控制用户标签展示顺序。",
+    "mysql_type": "int(11)",
+    "nullable": true,
+    "key": "",
+    "default": "0"
+  },
+  {
+    "name": "create_time",
+    "description": "用户与标签关联记录的创建时间。",
+    "mysql_type": "datetime",
+    "nullable": true,
+    "key": "",
+    "default": "CURRENT_TIMESTAMP"
+  },
+  {
+    "name": "update_time",
+    "description": "用户与标签关联记录的最后更新时间。",
+    "mysql_type": "datetime",
+    "nullable": true,
+    "key": "",
+    "default": "CURRENT_TIMESTAMP"
+  }
+]
